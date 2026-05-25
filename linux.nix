@@ -134,22 +134,6 @@ stdenv.mkDerivation {
     Categories=Network;Application;
     EOF
 
-    # Create autostart desktop entry
-    mkdir -p $out/etc/xdg/autostart
-    cat > $out/etc/xdg/autostart/nutstore-daemon.desktop << EOF
-    [Desktop Entry]
-    Encoding=UTF-8
-    Type=Application
-    Terminal=false
-    Icon=nutstore
-    Exec=nutstore
-    Name=Nutstore
-    Name[zh_CN]=坚果云
-    StartupWMClass=Nutstore
-    Comment=AutoStart Nutstore
-    Comment[zh_CN]=自动启动坚果云
-    EOF
-
     # Create the launcher script
     mkdir -p $out/bin
     cat > $out/bin/nutstore << 'LAUNCHER'
